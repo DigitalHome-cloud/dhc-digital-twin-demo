@@ -1,0 +1,159 @@
+# Pavillon Rue des Cigales — Electrical Installation
+# Based on NF C 15-100 and exam specifications
+
+supply:
+  voltage: 230
+  phases: 1
+  contract_power_kva: 9
+  contract_current_a: 45
+  earthing: TT
+  main_breaker:
+    type: disjoncteur_differentiel
+    current_a: "30-60"
+    sensitivity_ma: 500
+    poles: 2
+    reference: "805030 AEM230/60"
+
+  cable:
+    from: coffret_edf
+    to: tableau_general
+    length_m: 18.8
+    reserve_street_m: 1.5
+    reserve_garage_m: 2.0
+    total_length_m: 22.3
+    section_mm2: 16
+    conduit_diameter_mm: 80
+    burial_depth_m: 0.85
+
+distribution:
+  # Lighting circuits — 10A breakers, 1.5mm² conductors
+  - id: Q11
+    type: lighting
+    breaker_a: 10
+    conductor_mm2: 1.5
+    rooms: [chambre1, escalier, salle_de_bains]
+    devices:
+      - room: chambre1
+        type: light
+        id: L8
+        switch: S8
+        control: simple_allumage
+      - room: escalier
+        type: light
+        id: L9
+        switch: S9
+        control: va_et_vient
+      - room: escalier
+        type: light
+        id: L10
+        switch: [S10, S11]
+        control: va_et_vient
+
+  # Socket circuits — 20A breakers, 2.5mm² conductors
+  - id: Q12
+    type: sockets
+    breaker_a: 20
+    conductor_mm2: 2.5
+    rooms: [chambre1, escalier, salle_de_bains]
+    devices:
+      - room: chambre1
+        type: socket_16a
+        id: P18
+      - room: chambre1
+        type: socket_16a
+        id: P19
+      - room: chambre1
+        type: socket_16a
+        id: P20
+      - room: chambre1
+        type: socket_16a
+        id: P21
+
+  # Ground floor circuits (from descriptif)
+  - id: Q1
+    type: lighting
+    breaker_a: 10
+    conductor_mm2: 1.5
+    rooms: [sejour]
+    devices:
+      - room: sejour
+        type: light
+        id: L1
+        control: va_et_vient
+
+  - id: Q2
+    type: sockets
+    breaker_a: 20
+    conductor_mm2: 2.5
+    rooms: [sejour]
+    devices:
+      - room: sejour
+        type: socket_16a
+        count: 7
+      - room: sejour
+        type: rj45
+        count: 2
+
+  - id: Q3
+    type: lighting
+    breaker_a: 10
+    conductor_mm2: 1.5
+    rooms: [cuisine]
+    devices:
+      - room: cuisine
+        type: light
+        id: L2
+        control: va_et_vient
+
+  - id: Q4
+    type: sockets
+    breaker_a: 20
+    conductor_mm2: 2.5
+    rooms: [cuisine]
+    devices:
+      - room: cuisine
+        type: socket_16a
+        count: 6
+      - room: cuisine
+        type: socket_specialized_16a
+        count: 2
+
+  - id: Q5
+    type: dedicated
+    breaker_a: 32
+    conductor_mm2: 6
+    rooms: [cuisine]
+    devices:
+      - room: cuisine
+        type: cable_outlet_32a
+        count: 1
+
+  - id: Q6
+    type: lighting
+    breaker_a: 10
+    conductor_mm2: 1.5
+    rooms: [cellier, entree, wc, garage]
+
+  - id: Q7
+    type: sockets
+    breaker_a: 20
+    conductor_mm2: 2.5
+    rooms: [cellier, garage]
+
+  - id: Q8
+    type: lighting
+    breaker_a: 10
+    conductor_mm2: 1.5
+    rooms: [terrasse]
+    devices:
+      - room: terrasse
+        type: light
+        count: 3
+
+# Wire color code (NF C 15-100)
+colors:
+  earth: vert-jaune
+  neutral: bleu
+  phase: rouge
+  switch_return: orange
+  navette: violet

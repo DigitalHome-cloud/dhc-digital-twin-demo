@@ -1,0 +1,51 @@
+# Device configuration for ROS 2 bridge
+# Maps Webots nodes to ROS 2 topics
+# Topic pattern: /house/{floor}/{room}/{type}/{id}
+
+devices:
+  # Ground floor — Séjour
+  - id: L1
+    floor: rdc
+    room: sejour
+    type: light
+    actuator: true
+    webots_node: light_L1_sejour
+
+  # Ground floor — Cuisine
+  - id: L2
+    floor: rdc
+    room: cuisine
+    type: light
+    actuator: true
+    webots_node: light_L2_cuisine
+
+  # Ground floor — Terrasse
+  - id: L_terrasse_1
+    floor: rdc
+    room: terrasse
+    type: light
+    actuator: true
+    webots_node: light_L_terrasse
+
+  # First floor — Chambre 1
+  - id: L8
+    floor: etage
+    room: chambre1
+    type: light
+    actuator: true
+    webots_node: light_L8_chambre1
+
+  # First floor — Escalier
+  - id: L9
+    floor: etage
+    room: escalier
+    type: light
+    actuator: true
+    webots_node: light_L9_escalier
+
+  - id: L10
+    floor: etage
+    room: escalier
+    type: light
+    actuator: true
+    webots_node: light_L10_escalier

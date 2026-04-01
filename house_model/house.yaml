@@ -1,0 +1,153 @@
+# Pavillon Rue des Cigales — House Model
+# Based on the architectural plans from Morsang-sur-Seine
+# All dimensions in meters
+
+smarthome_id: FR-DEMO
+
+property:
+  address: Rue des Cigales, Morsang-sur-Seine
+  parcel: AN 71
+  depth: 51.6
+  road_frontage: 23.8
+
+building:
+  type: pavillon
+  floors: 2
+  construction:
+    walls_exterior: "briques alvéolées 20x20x50"
+    walls_garage: "parpaings 20x20x50"
+    floor_slab: "béton vibré 12cm"
+    partitions: Placoplatre
+    windows: "PVC double vitrage 4-16-4 argon"
+    insulation_walls: "laine minérale 100+10mm"
+    insulation_roof: "laine minérale 2x100mm croisée"
+
+floors:
+  - id: rdc
+    name: Rez-de-chaussée
+    level: 0.0
+    ceiling_height: 2.5
+    rooms:
+      - id: sejour
+        name: Séjour
+        width: 5.3
+        depth: 4.3
+        area: 22.8
+        windows: 2
+        doors:
+          - to: entree
+          - to: cuisine
+          - to: terrasse
+
+      - id: cuisine
+        name: Cuisine
+        width: 4.8
+        depth: 3.5
+        area: 16.8
+        windows: 1
+        doors:
+          - to: sejour
+          - to: cellier
+          - to: entree
+
+      - id: cellier
+        name: Cellier
+        width: 2.5
+        depth: 3.0
+        area: 7.5
+        windows: 0
+        doors:
+          - to: cuisine
+          - to: garage
+
+      - id: entree
+        name: Entrée
+        width: 3.0
+        depth: 2.0
+        area: 6.0
+        doors:
+          - to: sejour
+          - to: cuisine
+          - to: wc
+          - to: exterior
+          - to: escalier
+
+      - id: wc
+        name: WC
+        width: 1.2
+        depth: 2.0
+        area: 2.4
+        windows: 1
+        doors:
+          - to: entree
+
+      - id: garage
+        name: Garage
+        width: 5.1
+        depth: 5.3
+        area: 27.0
+        doors:
+          - to: cellier
+          - type: garage_door
+            to: exterior
+
+      - id: terrasse
+        name: Terrasse et porche
+        width: 5.3
+        depth: 3.0
+        area: 15.9
+        outdoor: true
+        doors:
+          - to: sejour
+
+  - id: etage
+    name: Premier étage
+    level: 2.8
+    ceiling_height: 2.5
+    rooms:
+      - id: chambre1
+        name: Chambre 1
+        width: 4.0
+        depth: 3.5
+        area: 14.0
+        windows: 1
+        doors:
+          - to: escalier
+
+      - id: chambre2
+        name: Chambre 2
+        width: 4.0
+        depth: 3.5
+        area: 14.0
+        windows: 1
+        doors:
+          - to: escalier
+
+      - id: chambre3
+        name: Chambre 3
+        width: 3.5
+        depth: 3.5
+        area: 12.3
+        windows: 1
+        doors:
+          - to: escalier
+
+      - id: salle_de_bains
+        name: Salle de bains
+        width: 3.0
+        depth: 2.5
+        area: 7.5
+        windows: 1
+        doors:
+          - to: escalier
+
+      - id: escalier
+        name: Escalier/palier
+        width: 3.0
+        depth: 2.0
+        area: 6.0
+        doors:
+          - to: chambre1
+          - to: chambre2
+          - to: chambre3
+          - to: salle_de_bains
